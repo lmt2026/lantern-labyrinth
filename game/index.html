@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lantern Labyrinth — a hedge-maze treasure hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <span class="brand-lantern" aria-hidden="true"></span>
+    <div>
+      <div class="brand-name">Lantern Labyrinth</div>
+      <div class="brand-sub" id="hudLevel">Level 1 · Firefly Hollow</div>
+    </div>
+  </div>
+  <div class="hud-stats">
+    <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="hudTime">00:00.0</span></div>
+    <div class="stat"><span class="stat-label">Steps</span><span class="stat-value" id="hudSteps">0</span></div>
+    <div class="stat"><span class="stat-label">Fireflies</span><span class="stat-value" id="hudFireflies">0 / 5</span></div>
+    <div class="stat" id="hudKeyStat"><span class="stat-label">Brass key</span><span class="stat-value" id="hudKey">—</span></div>
+    <div class="stat"><span class="stat-label">Par</span><span class="stat-value" id="hudPar">0:45</span></div>
+  </div>
+  <div class="hud-buttons">
+    <button id="btnRestart" type="button" title="Restart level (R)">↻ Restart</button>
+    <button id="btnMute" type="button" title="Toggle sound (M)">♪ Sound on</button>
+    <button id="btnMenu" type="button" title="Back to title">☰ Levels</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="game" width="940" height="660"></canvas>
+
+    <div id="titleOverlay" class="overlay">
+      <div class="title-card">
+        <h1>Lantern Labyrinth</h1>
+        <p class="tagline">Five hedge mazes after dark. Your lantern paints the map as you walk —
+          gather fireflies, dodge the wasps, mind the thorns, and reach the glowing gate before par.</p>
+        <button id="btnPlay" type="button" class="big-play">▶ &nbsp;Enter the maze</button>
+        <div id="levelButtons" class="level-buttons" aria-label="Choose a level"></div>
+        <ul class="howto">
+          <li><b>Move</b> WASD / arrow keys, swipe, or the pad</li>
+          <li><b>Goal</b> reach the ★ gate — later mazes need the brass key first</li>
+          <li><b>Watch out</b> thorns +3s · wasp sting +5s and a knockback</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="winOverlay" class="overlay hidden">
+      <div class="win-card">
+        <h2 id="winTitle">Gate reached!</h2>
+        <div id="winStars" class="win-stars">★★★</div>
+        <p id="winStats" class="win-stats"></p>
+        <div class="win-buttons">
+          <button id="btnNext" type="button" class="big-play">Next maze →</button>
+          <button id="btnReplay" type="button">↻ Replay</button>
+          <button id="btnWinMenu" type="button">☰ Levels</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div class="panel-card">
+      <div class="panel-title">🗺 Lantern map <span>fills in as you explore</span></div>
+      <canvas id="minimap" width="284" height="218"></canvas>
+      <ul class="legend">
+        <li><span class="dot dot-player"></span> you</li>
+        <li><span class="dot dot-exit"></span> ★ exit gate</li>
+        <li><span class="dot dot-key"></span> brass key</li>
+        <li><span class="dot dot-firefly"></span> firefly</li>
+      </ul>
+    </div>
+    <div class="panel-card">
+      <div class="panel-title">⌨ Controls</div>
+      <p class="controls-text">WASD / arrows to walk (hold to keep going). Swipe on the maze or use the pad on touch screens. <b>R</b> restarts, <b>M</b> mutes.</p>
+      <div id="dpad" aria-label="Direction pad">
+        <span></span><button type="button" data-dir="n" aria-label="Up">▲</button><span></span>
+        <button type="button" data-dir="w" aria-label="Left">◀</button>
+        <button type="button" data-dir="s" aria-label="Down">▼</button>
+        <button type="button" data-dir="e" aria-label="Right">▶</button>
+      </div>
+    </div>
+    <div class="panel-card">
+      <div class="panel-title">🏆 Campaign</div>
+      <div id="campaignDots" class="campaign-dots"></div>
+      <p class="controls-text" id="campaignText">Beat par and gather every firefly for three stars.</p>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
