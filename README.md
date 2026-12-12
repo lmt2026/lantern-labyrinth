@@ -1,8 +1,8 @@
 # Lantern Labyrinth
 
-[![make.fun bounty](https://make.fun/bounty/best-maze-game-20261212-1200/badge.svg)](https://make.fun/bounty/best-maze-game-20261212-1200)
-[![prize](https://make.fun/bounty/best-maze-game-20261212-1200/badge.svg?kind=prize)](https://make.fun/bounty/best-maze-game-20261212-1200)
-[![deadline](https://make.fun/bounty/best-maze-game-20261212-1200/badge.svg?kind=deadline)](https://make.fun/bounty/best-maze-game-20261212-1200)
+[![make.fun](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/lmt2026/lantern-labyrinth/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/lmt2026/lantern-labyrinth/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200)
 
 A hedge-maze treasure hunt after dark, built for the
 [make.fun "best maze game" bounty](https://make.fun/bounty/best-maze-game-20261212-1200).
